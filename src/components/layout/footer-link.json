@@ -10,7 +10,7 @@
     "label": {
       "type": "string",
       "required": true,
-      "maxLength": 50
+      "maxLength": 160
     },
     "url": {
       "type": "string",

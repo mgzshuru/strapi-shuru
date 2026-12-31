@@ -40,6 +40,32 @@
         }
       }
     },
+    "showContactInfo": {
+      "type": "boolean",
+      "default": true
+    },
+    "legalName": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "address": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
     "columns": {
       "type": "component",
       "repeatable": true,
