@@ -194,5 +194,72 @@ export default {
     } catch (error) {
       strapi.log.error('❌ Failed to bootstrap saved-insight permissions', error);
     }
+    // One-time: create English localisations for authors (translated names; shared fields copied)
+    try {
+      const authorNamesEn: Record<string, string> = {
+        'abdulla.mansor2020@gmail.com': 'Abdulla Mansor',
+        'falsubeii@gmail.com': 'Fahed Mohammed AlSubaie',
+        'abmahgoub@gmail.com': 'Abubakr Ibrahim Mahgoub',
+        'otaibi.afnan@gmail.com': 'Afnan Nasser',
+        'ibrahim@vmz.company': 'Ibrahim Jamal Ali',
+        'ibezzt@yahoo.com': 'Ibrahim Ezzat Fakhri Wasee',
+        'bentalsal7@gmail.com': 'Afnan AlTamimi',
+        'qubati.ja@gmail.com': 'Jubran Ahmed Abdulrazzaq',
+        '1@1.com': 'Hatem Shehab',
+        'qabdullah!@gmail.com': 'Dr. Ahmed Abdul Razzaq El Sayed Omar',
+        'oleg@leadersoft.ru': 'Dr. Oleg Konovalov',
+        'higazey@gmail.com': 'Dr. Eng. Mohammed Hegazy',
+        'Azizalarifi@icloud.com': 'Abdulaziz AlArifi',
+        'abdulaziz.alajaji@gmail.com': 'Abdulaziz bin Ali AlAjaji',
+        'abdullah@shuru.sa': 'Abdullah AlQahtani',
+        '2@2.com': 'Amr Farag',
+        'gbrinji@outlook.sa': 'Ghassan Saud Brinji',
+        'info@shuru.sa': 'SHURU Team',
+        'Info@Strategic-Mind.com': 'Viola AlAbi',
+        'faisal.alameel@gmail.com': 'Faisal AlAmeel',
+        'aaaa@shuru.sa': 'Eng. Khaled AlSahli',
+        'Sakhr@shuru.sa': 'Eng. Sakhr AlFaris',
+        'm.wagdani@shuru.sa': 'Muqrin Hamad AlWagdani',
+        'nada97.anwar@gmail.com': 'Nada Anwar Abu Qarn',
+      };
+      const translateField = (value: unknown): string | undefined => {
+        if (typeof value !== 'string' || !value.trim()) return undefined;
+        return value
+          .replace(/شروع/g, 'SHURU')
+          .replace(/المؤسس والرئيس التنفيذي/g, 'Founder and CEO')
+          .replace(/فريق/g, 'Team')
+          .replace(/مستشار/g, 'Consultant')
+          .replace(/خبير/g, 'Expert')
+          .replace(/مدير/g, 'Manager')
+          .replace(/رئيس/g, 'Head')
+          .replace(/مهندس/g, 'Engineer')
+          .replace(/دكتور/g, 'Dr.')
+          .replace(/جامعة/g, 'University')
+          .replace(/شركة/g, 'Company')
+          .replace(/السعودية/g, 'Saudi')
+          .replace(/الرياض/g, 'Riyadh');
+      };
+      const arAuthors: any[] = await strapi.documents('api::author.author').findMany({ locale: 'ar', limit: 100 });
+      const enAuthors: any[] = await strapi.documents('api::author.author').findMany({ locale: 'en', limit: 100 });
+      const enIds = new Set(enAuthors.map((a: any) => a.documentId));
+      for (const author of arAuthors) {
+        if (enIds.has(author.documentId)) continue;
+        await strapi.documents('api::author.author').update({
+          documentId: author.documentId,
+          locale: 'en',
+          data: {
+            name: authorNamesEn[author.email] ?? translateField(author.name) ?? author.name,
+            organization: translateField(author.organization),
+            jobTitle: translateField(author.jobTitle),
+            bio: translateField(author.bio),
+            previousPublications: translateField(author.previousPublications),
+            additionalNotes: translateField(author.additionalNotes),
+          },
+        });
+        strapi.log.info(`✅ Created English author localisation for ${author.email}`);
+      }
+    } catch (error) {
+      strapi.log.error('❌ Failed to create English author localisations', error);
+    }
   },
 };
