@@ -1,0 +1,68 @@
+{
+  "collectionName": "components_assessment_dimensions",
+  "info": {
+    "displayName": "Assessment Dimension",
+    "description": "Weighted dimension. Weights must each be > 0 and sum to 100; enforced server-side at publish by the assessment-model lifecycle."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "shortName": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "description": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "icon": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "weight": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "order": {
+      "type": "integer",
+      "default": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "questions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "assessment.question"
+    }
+  }
+}
