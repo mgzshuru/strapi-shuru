@@ -4,6 +4,11 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
   // Users & Permissions plugin configuration for OAuth
   'users-permissions': {
     config: {
+      // Shorten content-API JWT lifetime from the 30d default; the Next.js
+      // session cookie is capped at the same 7 days.
+      jwt: {
+        expiresIn: '7d',
+      },
       providers: {
         linkedin: {
           enabled: true,
